@@ -1,0 +1,1037 @@
+{% load static %}
+{% load utils %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="MyMovieTicket - Premium Movie Ticket Booking Experience" />
+    <meta name="author" content="" />
+    
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon4.png' %}" />
+    <!-- Bootstrap icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+/* =====================
+   NATURAL THEME (SAGE + SKY + SAND)
+===================== */
+:root{
+  --bg: #f6f7f4;
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-2: rgba(255, 255, 255, 0.65);
+  --text: #0f172a;          /* slate-900 */
+  --muted: #475569;         /* slate-600 */
+  --border: rgba(15, 23, 42, 0.10);
+
+  --primary: #2f6f5e;        /* sage */
+  --primary-2: #3b7f6d;      /* lighter sage */
+  --primary-soft: rgba(47, 111, 94, 0.12);
+
+  --accent: #2b6cb0;         /* calm sky blue */
+  --accent-soft: rgba(43, 108, 176, 0.12);
+
+  --warn: #b45309;           /* warm amber */
+  --danger: #b91c1c;
+
+  --shadow-sm: 0 6px 14px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 22px 60px rgba(15, 23, 42, 0.16);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --t: 220ms var(--ease);
+}
+
+/* =====================
+   BASE
+===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body{
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(47,111,94,.10), transparent 55%),
+              radial-gradient(900px 500px at 90% 20%, rgba(43,108,176,.10), transparent 50%),
+              radial-gradient(900px 500px at 50% 95%, rgba(180,83,9,.08), transparent 55%),
+              var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Remove the “stars” look from the old theme */
+body::before, body::after { content: none !important; }
+
+/* =====================
+   NAVBAR (LIGHT GLASS)
+===================== */
+.navbar{
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+  transition: var(--t);
+  box-shadow: var(--shadow-sm);
+  position: fixed !important;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar.scrolled{
+  background: rgba(255, 255, 255, 0.88) !important;
+  padding: .85rem 0;
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-brand{
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--text) !important;
+  letter-spacing: .2px;
+  position: relative;
+  padding-left: 42px;
+  transition: var(--t);
+}
+
+.navbar-brand::before{
+  content: '🎟️';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  animation: none;
+}
+
+.navbar-toggler{
+  border: 1px solid var(--border);
+  padding: .5rem .75rem;
+  border-radius: 12px;
+  transition: var(--t);
+  background: rgba(255,255,255,0.7);
+}
+
+.navbar-toggler:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-toggler-icon{
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(15, 23, 42, 0.65)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Nav links */
+.nav-link{
+  font-weight: 600;
+  margin: 0 .35rem;
+  padding: .65rem 1rem !important;
+  border-radius: 999px;
+  transition: var(--t);
+  font-size: .95rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(15, 23, 42, 0.78) !important;
+}
+
+.nav-link i{ margin-right: 8px; font-size: 1.05rem; }
+
+.nav-link::after{ content: none; }
+
+.nav-link:hover{
+  color: var(--text) !important;
+  background: rgba(47, 111, 94, 0.10);
+  transform: translateY(-1px);
+}
+
+.nav-link.active{
+  color: var(--primary) !important;
+  background: rgba(47, 111, 94, 0.14);
+}
+
+/* =====================
+   CONTENT AREA
+===================== */
+.content{
+  flex: 1;
+  padding-top: 110px;
+  max-width: 1250px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: 18px;
+  padding-right: 18px;
+  min-height: calc(100vh - 180px);
+}
+
+.container-centered{
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section-title{
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  padding-bottom: 1rem;
+  color: var(--text);
+}
+
+.section-title::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width: 92px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  opacity: .9;
+}
+
+.lead{ color: rgba(15,23,42,.78) !important; }
+
+/* =====================
+   BUTTONS (COMPLETELY NEW)
+===================== */
+.btn-premium{
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border: 1px solid rgba(47, 111, 94, 0.25);
+  color: white;
+  font-weight: 700;
+  padding: .95rem 1.35rem;
+  border-radius: 999px;
+  transition: var(--t);
+  box-shadow: 0 10px 24px rgba(47,111,94,.22);
+  position: relative;
+  overflow: hidden;
+  font-size: 1rem;
+  letter-spacing: .2px;
+  text-transform: none;
+  min-width: 190px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-premium::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: radial-gradient(400px 120px at 30% 20%, rgba(255,255,255,.35), transparent 60%);
+  opacity: .9;
+  pointer-events:none;
+  transform: translateY(-6px);
+}
+
+.btn-premium:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(47,111,94,.25);
+  color: white;
+}
+
+.btn-premium:active{
+  transform: translateY(0);
+  box-shadow: 0 10px 22px rgba(47,111,94,.20);
+}
+
+.btn-outline-premium{
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: var(--text);
+  font-weight: 700;
+  padding: .9rem 1.25rem;
+  border-radius: 999px;
+  transition: var(--t);
+  min-width: 180px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-premium:hover{
+  transform: translateY(-2px);
+  border-color: rgba(47,111,94,.30);
+  background: rgba(47,111,94,.08);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+
+/* smaller buttons inside cards */
+.btn-sm.btn-premium{
+  padding: .6rem 1rem;
+  min-width: unset;
+  font-size: .9rem;
+}
+
+/* remove “glow animation” feel */
+.glow-animation{ animation: none !important; }
+
+/* =====================
+   CARDS (SOFT, CLEAN)
+===================== */
+.card-premium{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: var(--t);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+
+.card-premium:hover{
+  transform: translateY(-6px);
+  border-color: rgba(47,111,94,.25);
+  box-shadow: var(--shadow-md);
+}
+
+.card-premium .card-header{
+  background: rgba(47, 111, 94, 0.08);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+}
+
+.card-premium .card-body{
+  padding: 1.6rem;
+}
+
+/* Movie poster cards: softer overlay */
+.movie-card{
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  transition: var(--t);
+  cursor: pointer;
+  height: 400px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.movie-card:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.movie-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--t);
+}
+
+.movie-card:hover img{
+  transform: scale(1.03);
+}
+
+.movie-overlay{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(15,23,42,0.82));
+  padding: 2rem 1rem 1rem;
+  transform: translateY(45%);
+  transition: var(--t);
+}
+
+.movie-card:hover .movie-overlay{ transform: translateY(0); }
+
+.text-gold{ color: var(--primary) !important; }
+
+/* =====================
+   USER PANEL
+===================== */
+.user-panel{
+  display:flex;
+  align-items:center;
+  gap: 1rem;
+}
+
+.user-avatar{
+  width: 46px;
+  height: 46px;
+  background: rgba(47,111,94,.12);
+  border: 1px solid rgba(47,111,94,.25);
+  border-radius: 999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+.user-greeting{
+  font-size: 1rem;
+  color: rgba(15,23,42,.75);
+  font-weight: 600;
+}
+
+.user-greeting span{
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* =====================
+   FORMS
+===================== */
+.form-premium{
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-control-premium{
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(15,23,42,.14);
+  color: var(--text);
+  border-radius: 14px;
+  padding: .95rem 1.15rem;
+  transition: var(--t);
+  font-size: 1rem;
+}
+
+.form-control-premium:focus{
+  background: #fff;
+  border-color: rgba(47,111,94,.45);
+  box-shadow: 0 0 0 .25rem rgba(47,111,94,.15);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.form-label{
+  color: rgba(15,23,42,.75);
+  font-weight: 700;
+  margin-bottom: .5rem;
+  display:block;
+}
+
+/* =====================
+   SHOWTIMES (CHIPS)
+===================== */
+.showtime-timeline{
+  display:flex;
+  overflow-x:auto;
+  gap: .8rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.65);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.showtime-timeline::-webkit-scrollbar{ height: 6px; }
+.showtime-timeline::-webkit-scrollbar-track{ background: transparent; }
+.showtime-timeline::-webkit-scrollbar-thumb{
+  background: rgba(47,111,94,.35);
+  border-radius: 999px;
+}
+
+.showtime-slot{
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(15,23,42,.12);
+  border-radius: 14px;
+  padding: .85rem 1rem;
+  min-width: 130px;
+  text-align:center;
+  cursor:pointer;
+  transition: var(--t);
+  flex-shrink:0;
+  box-shadow: 0 8px 18px rgba(15,23,42,.06);
+  color: rgba(15,23,42,.85);
+}
+
+.showtime-slot:hover{
+  transform: translateY(-2px);
+  border-color: rgba(47,111,94,.30);
+  background: rgba(47,111,94,.08);
+}
+
+.showtime-slot.active{
+  background: rgba(47,111,94,.14);
+  border-color: rgba(47,111,94,.38);
+  box-shadow: 0 12px 26px rgba(47,111,94,.14);
+}
+
+/* =====================
+   SEAT SELECTION (SOFT)
+===================== */
+.seat-map-container{
+  background: rgba(255,255,255,0.65);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  margin: 1.8rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.screen-display{
+  background: linear-gradient(180deg, rgba(15,23,42,0.06) 0%, transparent 90%);
+  height: 70px;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(15,23,42,.7);
+  font-weight: 800;
+  letter-spacing: 1px;
+  position: relative;
+  overflow:hidden;
+}
+
+.screen-display::before{
+  content: 'SCREEN';
+  position:absolute;
+  font-size: 1.2rem;
+  opacity: .28;
+}
+
+.seat{
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(15,23,42,0.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition: var(--t);
+  border: 1px solid rgba(15,23,42,0.08);
+  font-size: .8rem;
+  color: rgba(15,23,42,0.65);
+}
+
+.seat:hover:not(.occupied){
+  background: rgba(47,111,94,0.12);
+  transform: translateY(-2px);
+}
+
+.seat.selected{
+  background: rgba(47,111,94,0.18);
+  color: var(--primary);
+  border-color: rgba(47,111,94,0.35);
+  box-shadow: 0 10px 18px rgba(47,111,94,.18);
+}
+
+.seat.vip{
+  background: rgba(43,108,176,0.14);
+  color: var(--accent);
+  border-color: rgba(43,108,176,0.35);
+}
+
+.seat.occupied{
+  background: rgba(185, 28, 28, 0.14);
+  color: rgba(185,28,28,.8);
+  cursor:not-allowed;
+  opacity: .7;
+  border-color: rgba(185,28,28,.22);
+}
+
+/* =====================
+   BOOKING SUMMARY
+===================== */
+.booking-summary{
+  background: rgba(255,255,255,0.75);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-item{
+  display:flex;
+  justify-content:space-between;
+  padding: .9rem 0;
+  border-bottom: 1px solid rgba(15,23,42,0.08);
+  color: rgba(15,23,42,.8);
+}
+
+.summary-item:last-child{
+  border-bottom:none;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+/* =====================
+   FOOTER (CALM)
+===================== */
+footer{
+  background: rgba(255,255,255,0.85);
+  border-top: 1px solid var(--border);
+  padding: 3.2rem 0 2rem !important;
+  margin-top: auto;
+  box-shadow: 0 -12px 30px rgba(15,23,42,0.06);
+}
+
+footer::before{ content:none; }
+
+.footer-logo{
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 1rem;
+  display:block;
+  text-align:center;
+  text-decoration:none;
+}
+
+.footer-section h5{
+  color: rgba(15,23,42,.85);
+  font-weight: 900;
+  margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.footer-section h5::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  width: 44px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+}
+
+.footer-links a{
+  color: rgba(15,23,42,.7);
+  text-decoration:none;
+  transition: var(--t);
+}
+
+.footer-links a:hover{
+  color: var(--primary);
+  transform: translateX(3px);
+}
+
+.social-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(47,111,94,.10);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--primary);
+  text-decoration:none;
+  transition: var(--t);
+  font-size: 1.15rem;
+  border: 1px solid rgba(47,111,94,.18);
+}
+
+.social-icon:hover{
+  background: rgba(47,111,94,.16);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =====================
+   TOAST / NOTIFICATIONS
+===================== */
+.notification-toast{
+  position: fixed;
+  top: 96px;
+  right: 18px;
+  z-index: 9999;
+  min-width: 320px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-md);
+  transform: translateX(420px);
+  transition: 420ms var(--ease);
+  color: var(--text);
+}
+
+.notification-toast.show{ transform: translateX(0); }
+
+/* =====================
+   SCROLLBAR (SUBTLE)
+===================== */
+::-webkit-scrollbar{ width: 10px; }
+::-webkit-scrollbar-track{ background: rgba(15,23,42,0.05); border-radius: 999px; }
+::-webkit-scrollbar-thumb{
+  background: rgba(47,111,94,0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover{ background: rgba(47,111,94,0.50); }
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 992px){
+  .navbar-brand{ font-size: 1.55rem; padding-left: 38px; }
+  .section-title{ font-size: 2.15rem; }
+}
+
+@media (max-width: 768px){
+  .content{ padding-top: 90px; }
+  .btn-premium, .btn-outline-premium{
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    display:block;
+  }
+  .user-panel{ flex-direction: column; text-align: center; gap: .8rem; }
+  .seat{ width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* accessible focus */
+*:focus{
+  outline: 3px solid rgba(47,111,94,.35);
+  outline-offset: 2px;
+}
+</style>
+
+    
+    {% block title %}
+    <title>MyMovieTicket - Premium Movie Experience</title>
+    {% endblock title %}
+</head>
+<body>
+    <!-- Premium Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid container-centered">
+            <a class="navbar-brand" href="/">MyMovieTicket</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPremium">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarPremium">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house-door"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/show?date={{ "%Y-%m-%d"|cdateadd:"1" }}">
+                            <i class="bi bi-ticket-perforated"></i>Book Show
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mybookings">
+                            <i class="bi bi-calendar-check"></i>My Bookings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/movies">
+                            <i class="bi bi-film"></i>Movies
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/theaters">
+                            <i class="bi bi-building"></i>Theaters
+                        </a>
+                    </li>
+                </ul>
+                <div class="user-panel">
+                    {% if user.is_authenticated %}
+                        <div class="user-avatar">
+                            {{ user.username|first|upper }}
+                        </div>
+                        <div class="user-greeting">
+                            Welcome <span>{{ user.username }}</span>
+                        </div>
+                        <a href="/accounts/logout" class="btn btn-outline-premium">
+                            <i class="bi bi-box-arrow-right"></i>Logout
+                        </a>
+                    {% else %}
+                        <a href="/accounts/usersignin" class="btn btn-premium">
+                            <i class="bi bi-person-circle"></i>Sign In
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+        {% block content %}
+        <!-- Default Hero Section -->
+        <div class="container-centered text-center py-5 animate-fade-in-up">
+            <h1 class="section-title">
+                Experience Cinema Like Never Before
+            </h1>
+            <p class="lead mb-5" style="font-size: 1.3rem; color: rgba(255,255,255,0.8); max-width: 800px; margin: 0 auto 3rem;">
+                Book tickets for the latest blockbusters in premium theaters with cutting-edge sound and visuals
+            </p>
+            <div class="d-grid gap-4 d-md-flex justify-content-center">
+                <a href="/show?date={{ "%Y-%m-%d"|cdateadd:"1" }}" class="btn btn-premium glow-animation">
+                    <i class="bi bi-lightning-fill"></i>Book Now
+                </a>
+                <a href="/movies" class="btn btn-outline-premium">
+                    <i class="bi bi-play-circle"></i>Browse Movies
+                </a>
+            </div>
+        </div>
+
+        <!-- Featured Movies Section -->
+        <div class="container-centered py-5">
+            <h2 class="section-title text-center mb-5">Now Showing</h2>
+            <div class="row g-4">
+                {% for movie in featured_movies|slice:":4" %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="movie-card">
+                        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+                        <div class="movie-overlay">
+                            <h5 class="text-gold">{{ movie.title }}</h5>
+                            <p class="small">{{ movie.genre }} • {{ movie.duration }}</p>
+                            <a href="/movie/{{ movie.id }}" class="btn btn-premium btn-sm mt-2">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Showtimes Section -->
+        <div class="container-centered py-5">
+            <h2 class="section-title text-center mb-5">Today's Showtimes</h2>
+            <div class="showtime-timeline">
+                {% for showtime in today_showtimes|slice:":8" %}
+                <div class="showtime-slot" data-showtime-id="{{ showtime.id }}">
+                    <div class="fw-bold">{{ showtime.time|time:"g:i A" }}</div>
+                    <div class="small">{{ showtime.theater.name }}</div>
+                    <div class="small text-gold">{{ showtime.format }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endblock content %}
+    </main>
+
+    <!-- Premium Footer -->
+    <footer>
+        <div class="container-centered">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <a href="/" class="footer-logo">MyMovieTicket</a>
+                    <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">
+                        Your premier destination for an unparalleled movie experience. 
+                        Book tickets for the latest blockbusters in premium theaters.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/movies">Movies</a></li>
+                        <li><a href="/theaters">Theaters</a></li>
+                        <li><a href="/show">Book Now</a></li>
+                        <li><a href="/mybookings">My Bookings</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="/help">Help Center</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                        <li><a href="/refund">Refund Policy</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i> 123 Cinema Street, Mumbai</li>
+                        <li><i class="bi bi-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="bi bi-envelope me-2"></i> support@MyMovieTicket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,214,10,0.2); margin: 3rem 0;">
+            <div class="text-center" style="color: rgba(255,255,255,0.5);">
+                <p class="mb-0">&copy; 2022 MyMovieTicket. All rights reserved.</p>
+                <p>Experience the magic of cinema</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        $(window).scroll(function() {
+            if ($(window).scrollTop() > 100) {
+                $('.navbar').addClass('scrolled');
+            } else {
+                $('.navbar').removeClass('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        $(document).on('click', 'a[href^="#"]', function(e) {
+            e.preventDefault();
+            const target = $(this).attr('href');
+            if(target === '#') return;
+            
+            $('html, body').animate({
+                scrollTop: $(target).offset().top - 100
+            }, 800, 'easeInOutCubic');
+        });
+
+        // Button hover effects
+        $(document).on('mouseenter', '.btn-premium, .btn-outline-premium', function() {
+            $(this).addClass('animate__animated animate__pulse');
+        }).on('mouseleave', '.btn-premium, .btn-outline-premium', function() {
+            $(this).removeClass('animate__animated animate__pulse');
+        });
+
+        // Form handling
+        $(document).on('submit', 'form', function(e) {
+            const form = $(this);
+            const submitBtn = form.find('button[type="submit"]');
+            
+            if(submitBtn.length && !form.hasClass('no-loader')) {
+                e.preventDefault();
+                
+                const originalText = submitBtn.html();
+                submitBtn.prop('disabled', true);
+                submitBtn.html('<div class="loader" style="width: 20px; height: 20px; border-width: 2px;"></div> Processing...');
+                
+                // Simulate API call or form submission
+                setTimeout(() => {
+                    submitBtn.prop('disabled', false);
+                    submitBtn.html(originalText);
+                    showNotification('Form submitted successfully!', 'success');
+                }, 1500);
+            }
+        });
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const icon = type === 'success' ? 'bi-check-circle' : 
+                        type === 'error' ? 'bi-x-circle' : 
+                        'bi-info-circle';
+            
+            const toast = $(`
+                <div class="notification-toast">
+                    <div class="d-flex align-items-center">
+                        <i class="bi ${icon} me-3" style="color: var(--primary-gold); font-size: 1.5rem;"></i>
+                        <div>
+                            <h6 class="mb-1" style="color: white;">${type.charAt(0).toUpperCase() + type.slice(1)}</h6>
+                            <p class="mb-0" style="color: rgba(255,255,255,0.8);">${message}</p>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white ms-auto" onclick="$(this).closest('.notification-toast').remove()"></button>
+                    </div>
+                </div>
+            `);
+            
+            $('body').append(toast);
+            
+            setTimeout(() => {
+                toast.addClass('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.removeClass('show');
+                setTimeout(() => toast.remove(), 500);
+            }, 5000);
+        }
+
+        // Card hover animations
+        $(document).on('mouseenter', '.card-premium, .movie-card', function() {
+            $(this).addClass('animate__animated');
+        }).on('mouseleave', '.card-premium, .movie-card', function() {
+            $(this).removeClass('animate__animated');
+        });
+
+        // Seat selection
+        $(document).on('click', '.seat:not(.occupied)', function() {
+            $(this).toggleClass('selected');
+            updateBookingSummary();
+        });
+
+        // Showtime selection
+        $(document).on('click', '.showtime-slot', function() {
+            $('.showtime-slot').removeClass('active');
+            $(this).addClass('active');
+        });
+
+        function updateBookingSummary() {
+            const selectedSeats = $('.seat.selected').length;
+            const totalPrice = selectedSeats * 250; // Assuming ₹250 per ticket
+            
+            $('#selected-seats-count').text(selectedSeats);
+            $('#total-price').text('₹' + totalPrice);
+        }
+
+        // Page load animation
+        $(document).ready(function() {
+            $('.content').css('opacity', '0').animate({opacity: 1}, 800);
+            
+            // Animate elements on scroll
+            $(window).on('scroll', function() {
+                $('.animate-on-scroll').each(function() {
+                    const elementTop = $(this).offset().top;
+                    const elementBottom = elementTop + $(this).outerHeight();
+                    const viewportTop = $(window).scrollTop();
+                    const viewportBottom = viewportTop + $(window).height();
+                    
+                    if(elementBottom > viewportTop && elementTop < viewportBottom) {
+                        $(this).addClass('animate__animated animate__fadeInUp');
+                    }
+                });
+            });
+        });
+
+        // Initialize tooltips
+        $(function () {
+            $('[data-bs-toggle="tooltip"]').tooltip();
+        });
+
+        // Auto-hide alerts
+        $('.alert-auto-dismiss').delay(5000).fadeOut(400);
+    </script>
+
+    {% block js %}
+    {% endblock js %}
+</body>
+</html>

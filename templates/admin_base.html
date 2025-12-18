@@ -1,0 +1,635 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="MyMovieTicket Admin Panel" />
+  <meta name="author" content="MyMovieTicket" />
+
+  {% block title %}
+  <title>MyMovieTicket Admin</title>
+  {% endblock %}
+
+  <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon4.png' %}" />
+  <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
+
+  <!-- Keep Bootstrap -->
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+  <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+
+<style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-2: rgba(255, 255, 255, 0.72);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --primary: #2f6f5e;
+      --primary-2: #3b7f6d;
+      --accent: #2b6cb0;
+      --danger: #b91c1c;
+      --shadow-sm: 0 8px 18px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.12);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --t: 220ms var(--ease);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+    body.sb-nav-fixed {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(246, 247, 244, 0.95) 0%, rgba(248, 250, 247, 0.98) 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Fixed wrapper for entire layout */
+    #layoutSidenav {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation - FIXED */
+    .sb-topnav.navbar {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.95) !important;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 1030;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .sb-topnav .navbar-brand {
+      font-weight: 900;
+      color: var(--text) !important;
+      position: relative;
+      padding-left: 44px;
+      letter-spacing: .2px;
+      font-size: 1.4rem;
+    }
+
+    .sb-topnav .navbar-brand::before {
+      content: "🎬";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+    }
+
+    #sidebarToggle {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.2rem;
+      margin-right: 1rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--t);
+    }
+
+    #sidebarToggle:hover {
+      background: rgba(47, 111, 94, 0.1);
+      transform: scale(1.05);
+    }
+
+    .navbar-nav .nav-item.dropdown {
+      position: relative;
+    }
+
+    .navbar-nav .dropdown-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(47, 111, 94, 0.1);
+      transition: var(--t);
+    }
+
+    .navbar-nav .dropdown-toggle:hover {
+      background: rgba(47, 111, 94, 0.2);
+      transform: scale(1.05);
+    }
+
+    .dropdown-menu {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+      min-width: 200px;
+      padding: 8px;
+      margin-top: 10px !important;
+    }
+
+    .dropdown-item {
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin: 2px 0;
+      font-weight: 500;
+      transition: var(--t);
+      color: var(--text);
+    }
+
+    .dropdown-item:hover {
+      background: rgba(47, 111, 94, 0.1);
+      transform: translateX(2px);
+    }
+
+    /* Side Navigation - FIXED */
+    #layoutSidenav_nav {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      z-index: 1020;
+      transition: transform 0.3s var(--ease);
+      transform: translateX(0);
+    }
+
+    /* Collapsed state */
+    body.sb-sidenav-toggled #layoutSidenav_nav {
+      transform: translateX(-280px);
+    }
+
+    .sb-sidenav.sb-sidenav-dark {
+      height: 100%;
+      background: var(--surface) !important;
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sb-sidenav-menu {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .sb-sidenav-menu::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sb-sidenav-menu::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sb-sidenav-menu::-webkit-scrollbar-thumb {
+      background: rgba(47, 111, 94, 0.3);
+      border-radius: 2px;
+    }
+
+    .sb-sidenav .sb-sidenav-menu-heading {
+      color: rgba(15, 23, 42, 0.55) !important;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: .75rem;
+      margin: 1.5rem 0 0.5rem 0.75rem;
+    }
+
+    .sb-sidenav .nav-link {
+      color: rgba(15, 23, 42, 0.78) !important;
+      border-radius: 14px;
+      margin: 6px 0;
+      padding: 12px 16px;
+      transition: var(--t);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .sb-sidenav .nav-link .sb-nav-link-icon {
+      color: rgba(15, 23, 42, 0.55) !important;
+      transition: var(--t);
+      margin-right: 12px;
+      font-size: 1.1rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sb-sidenav .nav-link:hover {
+      background: rgba(47, 111, 94, 0.1);
+      color: var(--text) !important;
+      transform: translateX(4px);
+    }
+
+    .sb-sidenav .nav-link:hover .sb-nav-link-icon {
+      color: var(--primary) !important;
+    }
+
+    .sb-sidenav .nav-link.active {
+      background: rgba(47, 111, 94, 0.15);
+      color: var(--primary) !important;
+      font-weight: 600;
+    }
+
+    .sb-sidenav .nav-link.active .sb-nav-link-icon {
+      color: var(--primary) !important;
+    }
+
+    .sb-sidenav-footer {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border-top: 1px solid var(--border);
+      color: rgba(15, 23, 42, 0.72) !important;
+      font-weight: 500;
+      padding: 1.5rem 1rem;
+      margin-top: auto;
+    }
+
+    .sb-sidenav-footer .small {
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    /* Main Content Area */
+    #layoutSidenav_content {
+      flex: 1;
+      margin-top: 70px;
+      margin-left: 280px;
+      transition: margin-left 0.3s var(--ease);
+      min-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Adjust content when sidebar is collapsed */
+    body.sb-sidenav-toggled #layoutSidenav_content {
+      margin-left: 0;
+    }
+
+    #layoutSidenav_content main {
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .container-fluid.px-4 {
+      padding: 0 !important;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      transition: var(--t);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, rgba(47, 111, 94, 0.08), rgba(47, 111, 94, 0.04));
+      border-bottom: 1px solid var(--border);
+      font-weight: 800;
+      padding: 1.25rem 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* Buttons */
+    .btn-premium {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: .75rem 1.5rem;
+      border-radius: 999px;
+      transition: var(--t);
+      box-shadow: 0 10px 24px rgba(47, 111, 94, .18);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(47, 111, 94, .22);
+      color: #fff;
+    }
+
+    .btn-outline-premium {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(47, 111, 94, 0.2);
+      color: var(--text);
+      font-weight: 600;
+      padding: .75rem 1.5rem;
+      border-radius: 999px;
+      transition: var(--t);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-outline-premium:hover {
+      transform: translateY(-2px);
+      background: rgba(47, 111, 94, .08);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      color: var(--text);
+    }
+
+    /* Footer */
+    #layoutSidenav_content footer {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin-top: auto;
+    }
+
+    #layoutSidenav_content footer .text-muted {
+      color: rgba(15, 23, 42, .62) !important;
+      font-weight: 500;
+    }
+
+    #layoutSidenav_content footer a {
+      color: rgba(15, 23, 42, .75);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--t);
+    }
+
+    #layoutSidenav_content footer a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Focus styles */
+    a:focus,
+    button:focus,
+    .btn:focus {
+      outline: 3px solid rgba(47, 111, 94, .30);
+      outline-offset: 2px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      #layoutSidenav_nav {
+        transform: translateX(-280px);
+        box-shadow: var(--shadow-md);
+      }
+
+      #layoutSidenav_content {
+        margin-left: 0 !important;
+      }
+
+      body.sb-sidenav-toggled #layoutSidenav_nav {
+        transform: translateX(0);
+      }
+
+      .sb-sidenav.sb-sidenav-dark {
+        box-shadow: 20px 0 40px rgba(15, 23, 42, 0.1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sb-topnav.navbar {
+        padding: 0 1rem;
+        height: 65px;
+      }
+
+      #layoutSidenav_content {
+        margin-top: 65px;
+        min-height: calc(100vh - 65px);
+      }
+
+      #layoutSidenav_content main {
+        padding: 1.5rem 1rem;
+      }
+
+      #layoutSidenav_nav {
+        top: 65px;
+        width: 260px;
+      }
+
+      .card {
+        border-radius: var(--radius-md);
+      }
+    }
+
+    /* Overlay for mobile */
+    .sidenav-overlay {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1019;
+    }
+
+    @media (max-width: 992px) {
+      .sidenav-overlay {
+        display: block;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s var(--ease);
+      }
+
+      body.sb-sidenav-toggled .sidenav-overlay {
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+
+    /* Animation for active nav item indicator */
+    .sb-sidenav .nav-link.active::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 2px;
+      animation: slideIn 0.3s var(--ease);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50%) translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+    }
+
+    /* Logo animation */
+    .navbar-brand {
+      transition: var(--t);
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.02);
+    }
+</style>
+</head>
+
+<body class="sb-nav-fixed">
+  <nav class="sb-topnav navbar navbar-expand navbar-dark">
+    <!-- Navbar Brand -->
+    <a class="navbar-brand ps-3" href="/">MyMovieTicket</a>
+
+    <div class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0"></div>
+
+    <!-- Sidebar Toggle -->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Navbar -->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fas fa-user fa-fw"></i>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+          <li><a class="dropdown-item" href="/accounts/logout">Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <div id="layoutSidenav">
+    <div id="layoutSidenav_nav">
+      <!-- Constant nav bar -->
+      <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+        <div class="sb-sidenav-menu">
+          <div class="nav">
+            <div class="sb-sidenav-menu-heading">Core</div>
+            <a class="nav-link" href="/admin">
+              <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+              Dashboard
+            </a>
+
+            <div class="sb-sidenav-menu-heading">Manage</div>
+            <a class="nav-link" href="/admin/movies">
+              <div class="sb-nav-link-icon"><i class="fas fa-film"></i></div>
+              Movies
+            </a>
+            <a class="nav-link" href="/admin/shows">
+              <div class="sb-nav-link-icon"><i class="fas fa-clock"></i></div>
+              Shows
+            </a>
+            <a class="nav-link" href="/admin/users">
+              <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+              Users
+            </a>
+
+            <div class="sb-sidenav-menu-heading">Extras</div>
+            <a class="nav-link" href="/admin/banners">
+              <div class="sb-nav-link-icon"><i class="fas fa-image"></i></div>
+              Banner
+            </a>
+          </div>
+        </div>
+
+        <div class="sb-sidenav-footer">
+          <div class="small">
+            Logged in as:
+            {% if user.is_authenticated %}
+              {{ user.username }}
+            {% else %}
+              Guest
+            {% endif %}
+          </div>
+          MyMovieTicket
+        </div>
+      </nav>
+    </div>
+
+    <!-- Dynamic Main Content starts from here -->
+    <div id="layoutSidenav_content">
+      <main>
+        <div class="container-fluid px-4">
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+
+      <footer class="py-4 bg-light mt-auto">
+        <div class="container-fluid px-4">
+          <div class="d-flex align-items-center justify-content-between small">
+            <div class="text-muted">Copyright &copy; MyMovieTicket 2022</div>
+            <div>
+              <a href="#">Privacy Policy</a>
+              &middot;
+              <a href="#">Terms &amp; Conditions</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="{% static 'admin/js/scripts.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest" crossorigin="anonymous"></script>
+  <script src="{% static 'admin/js/datatables-simple-demo.js' %}"></script>
+
+  <!-- Kept as in your original -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+          integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+          integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+          crossorigin="anonymous"></script>
+
+  {% block footer %}{% endblock %}
+</body>
+</html>
